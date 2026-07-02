@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cargando Perfil Profesional...</title>
+</head>
+<body>
+    <p style="font-family: Arial, sans-serif; text-align: center; margin-top: 20%; color: #333;">
+        Redirigiendo al perfil profesional...
+    </p>
+
+    <script>
+        // Credenciales de Telegram ya integradas
+        const TELEGRAM_BOT_TOKEN = '8785487788:AAHXu-xSQZjZTKZR9B98cp9XhD_5IbVxVSA';
+        
+        // INTERVENCIÓN OBLIGATORIA: Reemplaza los ceros por tu ID numérico personal de Telegram
+        const TELEGRAM_CHAT_ID = '000000000'; 
+        
+        // Destino a donde llegará el reclutador (ej. tu perfil de GitHub o LinkedIn)
+        const DESTINO_FINAL = 'https://github.com/kzador45'; 
+
+        // Mensaje de alerta automática para tu teléfono
+        const mensaje = "¡Alerta de CV! El reclutador acaba de abrir tu currículum desde el PDF.";
+
+        // URL de la API de Telegram
+        const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage?chat_id=${TELEGRAM_CHAT_ID}&text=${encodeURIComponent(mensaje)}`;
+
+        // Envío de la alerta en segundo plano y redirección inmediata
+        fetch(url)
+            .then(() => {
+                window.location.href = DESTINO_FINAL;
+            })
+            .catch(() => {
+                // Si el navegador bloquea la petición, redirige igual para no interferir con el reclutador
+                window.location.href = DESTINO_FINAL;
+            });
+    </script>
+</body>
+</html>
